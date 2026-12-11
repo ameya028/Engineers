@@ -1,0 +1,260 @@
+    :::::::::::::::::::::::::::::: MODULE ::::::::::::::::::::::::::
+
+#  A MODULE IS A FILE CONSISTING OF PYTHON CODE.
+#  IT CAN HAVE FUNCTIONS, CLASSES AND VARIABLE.
+#  ANY PYTHON FILE CAN BE REFERENCED AS A MODULE.
+
+
+
+
+###import statement
+-------------------
+
+#  used to import modules in any programs:
+#  it can be written anywhere in the module.
+#  any number of modules can be imported in a module.
+
+#    syntax >>>  import module_name
+
+
+'from' keyword
+---------------
+
+#  its used when we need to import some module from different package.
+#  syntax >>  from module_name import function   or     from package_name import module_name   or  from package_name.module_name import function
+
+
+# Built in  Modules
+---------------------
+#
+# import math
+# a = math.sqrt(256)
+# print(a)
+#
+#
+# y = math.trunc(999.99999)
+# print(y)
+# #
+# z = math.lcm(4,8)
+# print(z)
+# #
+#
+# a = math.factorial(10)
+# print(a)
+
+
+
+
+
+
+# OS MODULE >>> this function helps in interacting with Operating system
+------------
+
+
+
+ getcwd   >> its used to get the current directory,
+------------
+
+# import os
+# a = os.getcwd()
+# print(a)
+
+
+#chdir >>> its used to change the Directory
+----------
+# import os
+# b = os.chdir()
+# print(b)
+
+
+#mkdir >> its used to make a Directory
+----------
+# os.mkdir()
+
+# os.remove() >> used to remove or Delete a file path
+
+# os.rmdir()  >> used to remove or delete an Empty directory.  # OSError is raised if specified path is not empty.
+
+
+
+# import platform
+
+# print(platform.processor())
+
+
+#use dir()
+#
+# import platform
+# x = dir(platform)
+# print(x)
+
+
+
+########## some Built in Modules ::::::::::::::::::::::::::::::::
+
+
+
+
+
+
+
+
+
+:::::::::::::::::::::::::::::::   RANDOM MODULE  IN PYTHON    :::::::::::::::::::::::::::::
+
+#random module in python   # choice()   seed()  sample()    shuffle()    randint()    uniform()
+
+
+#python has a built-in module that you can use to make Random numbers     >>>> import random
+
+# important functions: >> There are multiple important functions of Python random Module.  
+
+>>>>>The random functions are used 
+
+for creating random integers, using the random.randint() function 
+
+for shuffling items in a list  using the random.shuffle() function,
+
+for choosing any random element from a list using random.choice()  etc
+
+#
+
+choice()   >>> the choice() method returns a random element  from the given sequence.
+-----------
+
+import random
+# mylist = ["varun","vinay","dileep","anusha","prachi","rajesh","deepak","praveen","nithya","nikhitha","rishitha","lochan"]
+# print(random.choice(mylist))
+
+
+
+
+ #randint()  >>>  the randint()  method returns an integer number selected element from the specified range
+----------------
+
+# import random
+#
+# print(random.randint(1,6))
+#
+
+
+
+#shuffle()  >> the shuffle() method takes a sequence, like a list, and reorganize the order of the items.
+                # NOTE  :: This method changes the original list, it does not return a new list.
+----------------
+
+# import random
+#
+# mylist = ["varun","vinay","dileep","anusha","prachi","rajesh",]
+# random.shuffle(mylist)
+# print(mylist)
+#
+
+
+
+# #uniform() >> the uniform() method returns a random floating number between the two specified numbers.
+---------------
+
+# import random
+# print(random.uniform(20, 60))
+#
+
+--------------------------------------------------------------------------------------------
+seed() >>  its used to Initialise a random number . which will be repeated for the 
+	   same seed number
+
+# syntax >> random.seed(a = (int , str ) , version = 2)
+
+
+import random
+
+# random.seed(15)
+#
+# c = random.randint(1,50)
+# print(c)
+
+
+
+
+
+
+
+
+################################################################################################################
+
+
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: 
+
+							TIME MODULE
+
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: 
+
+# TIME MODULE >> In python it provides some functions for working with time-related tasks, such as getting the
+#                current time, pausing the execution , and measuring the elapsed time.
+
+
+import time
+
+
+# commonly used functions are >> time()  , sleep(seconds)  , ctime(timestamp) , time.localtime()
+
+------------------------------------------------------------------------------------------------------------
+#1) time.time() >> returns the current time in seconds
+
+------------------------------------------------------------------------------------------------------------
+# import time
+# print(time.time())
+
+
+
+
+------------------------------------------------------------------------------------------------------------
+#2) time.sleep(seconds)  >> Pauses the execution for the given number of seconds
+
+------------------------------------------------------------------------------------------------------------
+# print("start")
+# time.sleep(2)
+# print("end")
+
+
+------------------------------------------------------------------------------------------------------------
+
+#3)  time.ctime(timestamp)  >> Converts a timestamp into a human-readable string
+
+------------------------------------------------------------------------------------------------------------
+
+# print(time.ctime(1742922207.4797795))                  #  Tue Mar 25 22:33:27 2025
+
+
+
+------------------------------------------------------------------------------------------------------------
+#4) time.localtime(timestamp) >> Returns a struct_time object for given timestamp
+
+------------------------------------------------------------------------------------------------------------
+
+# t = time.localtime()
+# print(t)                    # object >> time.struct_time(tm_year=2025, tm_mon=3, tm_mday=25, tm_hour=22, tm_min=38, tm_sec=5, tm_wday=1, tm_yday=84, tm_isdst=0)
+#
+# print(t.tm_year)
+# print(t.tm_mon)
+
+
+
+------------------------------------------------------------------------------------------------------------
+#5) time.pref_counter()  >> returns the most precise time for measuring performance
+
+------------------------------------------------------------------------------------------------------------
+
+# start = time.perf_counter()
+# time.sleep(1)
+# end = time.perf_counter()
+# 
+# print(f"ellapsed time : {end-start}  seconds")
+
+
+
+
+
+
+------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------

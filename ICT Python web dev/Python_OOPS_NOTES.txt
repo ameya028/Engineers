@@ -1,0 +1,1710 @@
+     OOPS  Notes 
+=======================================================
+1) BASICS
+2) INHERITANCE
+3) POLYMORPHISM  >>> poly >> many     morphism >> diff forms
+4) ABSTRACTION
+5) ENCAPSULATION
+
+6) EXCEPTION HANDLING
+
+
+
+
+
+
+"""
+*oops stands for "object oriented programming languages".
+
+class and object:
+****************
+class:
+======
+*class is a blue print of entity/object (or)
+*class is a container which is a collection of attribute and property.
+*any class will consist of 3 members  that is variable, method and constructor.
+
+=================================================================================
+Example ::
+---------
+resturant >> one person >> 20members   >>> 2-3 members
+resturant >>> cheff   waiter    manager/receptionist   >> 20 to 50
+
+waiter >>
+---------- 
+what he has >>[ATTRIBUTE] >>  holding_plate  ,  table_responsibile  = [ 1,2,3,4]   
+
+
+what he does >>>[PROPERTY] >>  take_order(table , order)
+			         #takes order to chef
+     
+                               take_payment(amount)      
+		     	       	#add money to manager/ restaurant
+   
+
+syntax of creating class:
+*************************
+
+class ClassName:
+    variable
+    method
+    constructor
+
+def add():                    >>> function
+    print(a+b)
+
+
+
+
+
+class Calculator:
+
+def add():                    >>> method
+    print(a+b)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Function and Method 
+--------------------
+
+def login(Un, pwd):                       >>>> Function
+	print(un & pwd)
+  
+
+class Calculator
+
+def add(a,b):                         >>>>> Method
+	print(a+b)
+
+login >> Function
+add  >> method
+    
+*a function present inside a class is called as method, a function present outside a 
+class is called as function.
+*if we want to access any member of a class any where(inside/outside a class) then 
+we should access by classname/creating an object.
+
+
+note:
+-----
+*classname should always starts with uppercase and class should not consist of underscore(_)
+ and if a class name consist of multiple word 
+then each word should starts with uppercase.
+
+
+
+
+
+class Calculator:
+
+class InstagramWhatsappFacebook:
+
+
+
+
+
+
+
+
+
+
+
+object/instance:
+****************
+*an object is a real world entity, each and every entity having its own property and 
+attribute.
+*an object is copy of class and each object will be having its own private property/space.
+*once modification done by object for class and object connection will be loss 
+
+syntax to create an object:
+***************************
+ref_variable = ClassName()
+
+note:
+-----
+*when ever we declare class and object internally it will create a dictionary and
+ "identifier_name will be the key"
+and "value/memory address will be value".
+
+
+
+
+
+
+
+
+variable:
+*********
+*a variable is a one of the member of a class.
+*in class we can declare 3 types of variables,
+1.class variable
+2.local variable
+3.instance variable
+
+
+1.class variable:
+-----------------
+*any variable which is declared outside the method and inside a class is called as 
+class variable.
+
+syntax on class variable:
+*************************
+class ClassName:
+    var_name = value      --> class variable
+    def method():         --> method
+     ...
+
+ 
+accessing a class variable:
+***************************
+
+#class name
+syntax:
+-------
+ClassName.var_name
+
+#object creation
+refvar_name = ClassName()
+refvar_name.var_name
+ 
+"""
+#examplel on class creation
+
+class Sample:
+    a = 10
+    b = 20
+
+
+# print(a, b)
+#NameError: name 'a' is not defined
+
+#according to above example we are accessing a class variable outside a class directly 
+it is not possiable.
+#if we want to access any member of the class any where we should access
+ by classname (or) object creation.
+
+
+
+
+
+
+#example on class name and object creation difference
+
+class Sample:
+    a = 10
+    b = 20
+
+# #assigning class name to a variable
+# s = Sample
+# print(s)
+# #<class '__main__.Sample'>
+
+# #assigning a object to a variable
+# s = Sample()
+# print(s)
+
+## <__main__.Sample object at 0x000002080736DA50>
+
+
+
+
+
+##########################################################################################################################
+#example on accessing class variable by class name and object
+
+class Demo:
+    a = 10
+    b = 20
+
+
+# #accessing by class name
+# print(Demo.a)           #10
+# print(Demo.b)           #20
+
+# #accessing by object
+# d1 = Demo()
+# print(d1.a)             #10
+# print(d1.b)             #20
+
+# d2 = Demo()
+# print(d2.a)             #10
+# print(d2.b)             #20
+
+
+#########################################################################################################3
+
+method:
+********
+*a method is a block of statement/set of stmt it will get execute when ever 
+it is called/invoke is called as method.
+
+*a function inside a class is know as method.
+
+*a methods in class is classified into 3 types,
+1.instance method
+2.class method
+3.static method
+"""
+
+#example on writing a method
+
+class Sample:                
+    def add(a,b):
+        print("addition method")
+
+#directly calling a method
+# add()
+#NameError: name 'add' is not defined
+
+#calling a method by classname
+# Sample.add()
+#addition method
+
+#calling a method by object
+
+# s = Sample()
+# s.add()         #internally it will call -->  s.add(s)
+#TypeError: Sample.add() takes 0 positional arguments but 1 was given
+
+
+1.instance method:
+******************
+*a method which accept object/instance as a 1st argument then that method
+ name is know as instance method.
+*a instance method can be  called by "class name/object".
+*if we are calling instance method by "class name" then "explicitly" we should pass "object". 
+*if we are calling instance method by "object" then "implicitly" only "object" will 
+passed as an argument.
+*instance method 1st argument should be declared with "self" but it is not a mandatory, 
+we can write any variable name but as per programming standard
+ we should write "self" as a variable.
+
+ *calling "instance method" with object is recommended rather than calling by classname.
+ 
+
+
+
+syntax:
+-------
+class ClassName:
+    def method_name(self,a,b):
+        ...
+
+c = ClassName()     #object creation
+
+#1.by class name
+ClassName.method_name(c, 10,20) 
+
+#2. by object
+c.method_name(10,20)
+
+   
+"""
+
+"""
+instance method without argument:
+*********************************
+*a instance method which accept no argument then it is called as instance method without argument.
+*"self" is a default argument in all instance method.
+
+syntax:
+------
+class ClassName:
+    def method1(self):
+        ...
+        
+c = ClassName()
+c.method1()
+
+
+
+
+
+
+
+
+
+The __init__() Function
+=========================
+
+The examples above are classes and objects in their simplest form, and are not really useful in
+ real life applications.
+
+To understand the meaning of classes we have to understand the built-in __init__() function.
+
+All classes have a function called __init__(), which is always executed when the class is being initiated.
+
+Use the __init__() function to assign values to object properties, or other operations that are necessary 
+to do when the object is being created:
+
+
+Example
+-------
+Create a class named Person, use the __init__() function to assign values for name and age:
+
+
+class Person:
+  def __init__(self, name, age):
+    self.name = name
+    self.age = age
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+p1 = Person("John", 36)
+
+print(p1.name)      
+print(p1.age)    
+
+
+
+
+Note: The __init__() function is called automatically every time the class is being used to create a new object.
+
+
+
+
+
+
+
+
+
+
+
+#############################################################################
+
+INHERITANCE  >>>
+
+
+INHERITING THE PROPERTIES FROM ONE CLASS TO ANOTHER CLASS >>>   PARENT TO CHILD   GRANDPARENT TO CHILD
+
+ FRIEND >> FRIEND      MOTHER >> CHILD     FATHER >>> CHILD
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+::::::::::::::::::::::::::::INHERITANCE:::::::::::::::::::::::::::::::::::
+
+inheritance
+"""
+"""
+*one class will inherit a property from another class is called as inheritance.
+                                (or)
+*a child/sub/derived class inherit a property from parent/super/base class is called as inheritance.
+
+
+
+
+
+
+
+
+
+
+
+*to inherit a parent class in in child class we should write the parent class name in side a brackets
+ after child class name.
+
+Arjun(Sachin)
+Arjun Sachin  tendulkar
+name   father
+Sachin tendulkar
+
+
+syntax:
+-------
+class ParentClassName:
+    ...
+class ChildClassName(Parent):
+    ...
+
+
+
+
+*there are 5 types of inheritance:
+------------------------------------
+
+1.single level inheritance
+2.multi level inheritance
+3.multiple inheritance
+4.hierarchical inheritance
+5.hybrid inheritance
+"""
+"""
+
+
+
+
+
+
+
+
+
+
+1.single level inheritance:
+***************************
+*a single child class will inherit a property from single parent class is called as single level inheritance.
+"""
+
+class Demo:
+    def house(self):
+        print("My Dream House")
+
+class Sample(Demo):
+    def study(self):
+        print("im study in school")
+
+# s = Sample()
+# s.study()           #property of child class
+# s.house()           #property of parent class
+
+
+output 
+--------
+# # im study in school
+# # My Dream House
+
+
+
+
+
+
+
+
+2.multi level inheritance:
+**************************
+
+*a child class will inherit a property from parent class and inturn a parent class will
+inherit a property from its parent class is called as multi level inheritance.
+"""
+
+class Gfather:
+    def land(self):
+        print("im having 4acr land")
+
+class Father(Gfather):
+    def car(self):
+        print("im having kIA car")
+
+class Son(Father):
+    def loans(self):
+        print("enough loans :) enjoy")
+
+# s = Son()
+# s.land()
+# s.car()
+# s.loans()
+
+output :
+--------
+# # im having 4acr land
+# # im having kIA car
+# # enough loans :) enjoy
+
+
+
+
+child  >>> mother  father 
+
+
+3.multiple inheritance:
+***********************
+*a single child class will inherit a property from multiple parent class is called as
+multiple inheritance.
+"""
+class Father:
+    def gold(self):
+        print("gold chain")
+class Husband:
+    def kids(self):
+        print("2 kids")
+class Woman(Father, Husband):
+    def work(self):
+        print("all tim work no rest.")
+
+# w = Woman()
+# w.kids()
+# w.gold()
+# w.work()
+# # 2 kids
+# # gold chain
+# # all tim work no rest.
+
+
+
+parent  >>> 3children  >>> 6houses   >>> 1 >> 2house    2 >> 2house  3 >> house
+
+
+4.hierarchical inheritance:
+**************************
+*a multiple child class will inherit a property from single parent class is called as hierarchical inheritance.
+"""
+
+class Parent:
+    def savings(self):
+        amount = "5lac"
+        print(f"parent saving is {amount}")
+
+class Child1(Parent):
+    def school(self):
+        print("studying in 10th class")
+
+# c1 = Child1()
+# c1.savings()
+# c1.school()
+
+# # parent saving is 5lac
+# # studying in 10th class
+
+class Child2(Parent):
+            def collg(self):
+        print("studying in 12th class")
+# c2 = Child2()
+# c2.savings()
+# c2.collg()
+
+# # parent saving is 5lac
+# # studying in 12th class
+
+
+
+
+
+
+
+
+5.hybrid inheritance:
+*********************
+*combination of 2 or more inheritance is called as hybrid inheritance.
+"""
+class Test1:
+    a = 10
+
+class Test2(Test1):
+    b = 20
+
+#single level
+# t2 = Test2()
+# print(t2.a)             #10
+# print(t2.b)             #20
+
+class Test3(Test1):
+    c =30
+#hierarchical
+
+# t3 = Test3()
+# print(t3.a)                 #10
+# print(t3.c)                 #30
+
+# t33 = Test2()
+# print(t33.a)              #10
+# print(t33.b)              #20
+
+class Test4(Test2, Test3):
+    d = 40
+
+#multi level
+# t4 = Test4()
+# print(t4.a)                 #10
+# print(t4.b)                 #20
+# print(t4.d)                 #40
+
+#multiple
+# t5 = Test4()
+# print(t5.b)                     #20
+# print(t5.c)                     #30
+# print(t5.d)                     #40
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+===================================================================================================================================
+                                              POLYMORPHISM
+=====================================================================================================================================
+
+ 
+   
+
+polymorphism
+------------
+
+poly--> means many/multiple
+morphism--> different form
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+defination: an single object showing different behaviour at different stages throught the
+ life cycle is called as polymorphism.
+-----------
+
+*method overloading and overriding is an example for polymorphism.
+*in python overloading will not support.    
+
+
+
+real time example:(dont tell this example in interview)
+-------------------
+a man single man can act child,student,adult,employee,husband,father, etc...
+
+
+*method overloading and method overriding is an example for ploymorphim
+"""
+#operator overloading
+
+#"+" plus operator
+# print(10+20)                #30       
+# print(3.1+1.3)              #4.4        
+# print((5+5j) + (3+2j))      #(8+7j)
+# print(True+True)            #2                             
+# print("hai"+"hello")        #'haihello'
+# print([1,2]+[3,4])          #[1,2,3,4]   
+# print((11,22)+(33,44))      #(11, 22, 33, 44)
+
+#"-" minus operator
+# print(20-5)                 #15
+# print(5.5-1.1)              #4.4
+# print((5+7j)-(3+2j))        #(2+5j)
+# print(True-False)           #1
+# print({3,4,5}-{1,4,8})      #{3,5}
+# print({1,4,8}-{3,4,5})      #{1,8}
+
+#"*"  multiplication operator
+# print(3*2)                  #6
+# print(1.1*2.1)              #2.31
+# print(True*False)           #0
+# print("hai"*2)              #haihai
+# print([1,2]*3)              #[1,2,1,2,1,2]
+# print((11,22)*2)            #(11,22,11,22)
+
+#len() function
+# print(len("hello"))             #5
+# print(len(["hai", "hello"]))    #2
+# print(len((11,22,33,44)))       #4
+# print(len({1,2,True,3,2,1,5}))  #4
+# print(len({"hai":1, "helo":2})) #2
+
+
+
+
+
+##################################################################################################################################
+
+#method overloading
+def add(a=0,b=0,c=0):
+    print(a+b+c)
+
+# add()               #0
+
+
+# add(10)             #10
+a= 10 b= 0 c=0
+
+
+# add(10,20)          #30
+
+# add(5,5,5)          #15
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=================================================================================================================
+
+abstraction:
+************
+=====================================================================================================================
+"""
+"""
+abstraction:
+------------
+*hiding the complexity of feature and exposing only the required property to the
+end-user is called as abstraction.
+
+*declaring all the features in abstract class with abstract method decorator.
+*we should import abc module with ABC class and abstractmethod decorator.
+*abc --> module name
+*ABC --> class name
+
+*for all the abstract method we should give implemantion, in base class.
+*for single abstarctmethod if there is no implemantion then it will throw error.
+*for all the abstarct method in absatct class, only pass/... should be present.
+
+
+
+
+
+how to achive abstraction:
+--------------------------
+*with the help of "inheritance and method overriding".
+"""
+# for making abstract class we should import abstract base class(abc) module and ABC is a class name
+# abc is a module and ABC is class name
+# to make any class as abstract class we shuold just inherit from ABC
+
+"""
+from abc import ABC
+abc --> module/file
+ABC --> class name
+@abstractmethod decorator
+
+
+
+
+example::::::::::
+
+
+# abstraction
+from abc import ABC, abstractmethod
+#abstract class
+class Loginpage(ABC):
+    @abstractmethod
+    def username(self):
+        ...
+    @abstractmethod
+    def password(self):
+        ...
+    @abstractmethod
+    def loginbutton(self):
+        ...
+
+# class ImpLogin(Loginpage):      #def username() def password()  def loginbutton()
+#     ...
+#
+# i1 = ImpLogin()
+# i1.loginbutton()
+# #TypeError: Can't instantiate abstract class ImpLogin with abstract methods loginbutton, password, username
+
+class ImpLogin(Loginpage):      #def password()   def loginbutton()
+    def username(self):
+        print("username should accept min 7 to 10 alphanumeric")
+
+# i1 = ImpLogin()
+# i1.username()
+# # TypeError: Can't instantiate abstract class ImpLogin with abstract methods loginbutton, password
+
+class ImpLogin(Loginpage):      #def loginbutton()
+    def username(self):
+        print("username should accept min 7 to 10 alphanumeric")
+    def password(self):
+        print("Password should accpt min 1number, 1special char, 1uppercase")
+
+# i1 = ImpLogin()
+# i1.username()
+# # TypeError: Can't instantiate abstract class ImpLogin with abstract method loginbutton
+
+
+
+
+#implemention class
+class ImpLogin(Loginpage):      #def loginbutton()
+    def username(self):
+        print("username should accept min 7 to 10 alphanumeric")
+    def password(self):
+        print("Password should accept min 1number, 1special char, 1uppercase")
+    def loginbutton(self):
+        print("click on loginin button")
+
+i1 = ImpLogin()
+i1.username()
+i1.password()
+i1.loginbutton()
+# # username should accept min 7 to 10 alphanumeric
+# # Password should accpt min 1number, 1special char, 1uppercase
+# # click on loginin button
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::encapsulation::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+**************
+"""
+"""
+Encapsulation: It describes the idea of wrapping data and the methods that work on data 
+within One unit.
+
+--------------
+*declaring a member of class with private and restrict the acess outside the class, provide
+the class indirectly by using getters and setters is called as encapsulation.
+
+
+security/protection >>  
+
+MOBILE
+======== 
+
+keypad >> 100 people  >>> all the people  >>> public 
+
+parents android >> 10people   >>> limited access >>> protected
+
+Ours android >>> screen lock , facelock ,pattern  ,fingerprint , gallery , inst , face, whatsapp,call
+
+account >> rs 8
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*in python we can't achive 100% encapsulation
+*in python we have 3 access specifier 
+
+
+
+
+"""
+1. Public access specifier:-
+----------------------------
+*any member(variable/method) without any prefix(_) then is is called as public accesspecifier.
+*it can be access within the class and outsids the class(any where)
+
+# ex:- var_name, def add()
+"""
+
+#accessing public access specifier varaible/method outside a class directly.
+class Sample:
+    a = 10              #public variable
+    def add(self):      #public method
+        print("addition method")
+
+# s = Sample()
+# print(s.a)              #10
+# s.add()                 #addition
+# s.a = 100
+# print(s.a)              #100
+#################################################################################################
+"""
+
+
+2. Protected access specifier
+-----------------------------
+*any membre which is starting/prefixed with single underscore(_) then it is called as protected.
+*ex:-   _variablename, def _disp()
+"""
+
+class Father:
+    _pin = 6789
+# f = Father()
+# print(f.pin)
+
+#attribute error
+
+class Father:
+    _pin = 6789
+#accessing a protected variable
+# f = Father()
+# print(f._pin)               #6789
+
+
+
+#modifying protected variable
+# f._pin = 1234
+# print(f._pin)               #1234
+
+*according to above example directly we are accessing and modifying protected variable outside a class,
+ but as per standard we are not suppose to do like this.
+*always protected and private variable/method should be access indirectly by getters() and setters() method.
+
+
+*the proper example of encapsulation by using getters() and settres() methods
+*no rule of getters() and setters() we can write any name, but as per standard we use these names.
+
+
+
+
+#accessing protectedvariable
+class Father:
+    _pin = 6789
+    def getters(self):
+        return self._pin
+
+# f = Father()
+# pin = f.getters()
+# print(pin)
+#6789
+
+
+# accessing and modifying protected variable
+class Father:
+    _pin = 6789
+    def getters(self):
+        return self._pin
+    def setters(self, pin):
+        self._pin = pin
+
+# f = Father()
+# print(f.getters())              #6789
+# f.setters(1234)
+# print(f.getters())              #1234
+
+
+
+
+
+
+
+3.private:
+**********
+# any membre which is starting/prefixed with double underscore(__) then it is called as private
+# ex: -   __variablename, def __disp()
+
+# private variable will be stored in (_ClassName__variableName) format only.
+# if we want to access any private variable then below format.
+
+# obj._clasname__variablename (or) classname._classname__variablename
+"""
+class Insta:
+    __followers ="34k"
+
+# i = Insta()
+# print(i.__followers)
+#AttributeError: 'Insta' object has no attribute '__followers'
+"""
+*always private variable will be store in _classname__variablename.
+"""
+#listing all class members
+# print(Insta.__dict__)
+#{'__module__': '__main__', '_Insta__followers': '34k', '__dict__': <attribute '__dict__' of 'Insta' objects>, '__weakref__': <attribute '__weakref__' of 'Insta' objects>, '__doc__': None}
+
+#accessing private variable directly
+# print(i._Insta__followers)
+#34k
+
+
+
+#example on accessing and modifying private variable
+class Insta:
+    __followers ="34k"
+    def get_follower(self):
+        return self.__followers
+    def set_follwer(self, foll):
+        self.__followers = foll
+
+# i = Insta()
+# print(i.get_follower())             #34k
+# i.set_follwer("45k")
+# print(i.get_follower())             #45k
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+::::::::::::::::::::::::::::::::::::EXCEPTION HANDLING::::::::::::::::::::::::::::::::::::::
+
+
+
+
+Exception handling:
+*******************
+"""
+"""
+exception:
+**********
+*it is a event triggered during execution of a program because of this suddenly it will stop the program execution 
+is called as exception.
+
+
+*exceptions are classified into 2 types,
+1.user defined/custom exception:
+    *these are exception which creates by user.
+    example: InvalidAge, InvalidPassword, etc...
+    
+2.pre-defined/in-built exception:
+    *these are the exception which are already present in python
+    example: NameError, TypeError, etc...
+
+
+EXCEPTION HANDLING:
+*******************
+
+*handling the exception triggered during program execution by "try" and "except" block is called as 
+exception handling.
+
+*exception handling is classified into 5 types,
+1.default/normal exception handling   
+2.specific exception handling        
+3.multiple exception handling         
+4.generic exception handling
+5.nested exception handling
+ 
+note:
+-----
+*the line where we will get error should be present in "try block".
+*to handle the exception we should some operation in "except block".
+*for 1 "try" block minimum 1"except" block should be present.
+
+
+
+
+
+"""
+     #example on no exception
+"""
+a = 20
+b = 5
+
+print("start")
+print(a/b)   
+print("end")
+"""
+"""
+start
+4.0
+end
+"""
+
+#zero division error
+"""
+a = 20
+b = 0
+
+print("start")
+print(a/b)            
+print("end")
+"""
+
+"""
+start
+ZeroDivisionError: division by zero
+
+"""
+
+
+#type error
+"""
+s = "hello"
+a = 10
+
+
+print("start")
+print(s+a)    
+print("end")
+
+"""
+"""
+start
+TypeError: can only concatenate str (not "int") to str
+"""
+
+
+
+#attribute error
+"""
+l = [10, 20, 30]
+print(l.upper())
+#AttributeError: 'list' object has no attribute 'upper'
+"""
+
+
+
+#name error
+"""
+a = 100    
+print(aa)
+#NameError: name 'aa' is not defined. Did you mean: 'a'?
+"""
+
+#key error
+"""
+d = {"apple":10}
+print(d["mango"])
+#KeyError: 'mango'
+"""
+
+#index error
+"""
+s = "python"
+print(s[100])
+#IndexError: string index out of range
+
+
+
+
+
+
+
+
+1.default/normal exception handling:
+************************************
+*in this type of exception handling we will not write any exception name in except block.
+*any type of exception comes default exception handling will handle.
+*if exception occurs in "try" block then "except" block will handle/execute.
+*if exception didn't occur in "try" block then "except" block will ignore.
+
+syntax:
+-------
+try:
+    ...
+except:
+    ...
+"""
+
+#not handling exception
+"""
+a = 10
+b = 0
+print("start")
+print(a/b)
+print("handled exception")
+print("end")
+print("stop execution")
+"""
+"""
+start
+ZeroDivisionError: division by zero
+"""
+
+#handling exception
+"""
+a = 10
+b = 0
+print("start")
+try:
+    print(a/b)
+except:
+    print("handled exception")
+print("end")
+print("stop execution")
+"""
+"""
+handled exception
+end
+stop execution
+
+"""
+
+#example on handling attribute error
+"""
+s = "hello"
+print(len(s))
+try:
+    print(s.pop())
+except:
+    print("invalid method")
+print(s.upper())
+"""
+"""
+5
+invalid method
+HELLO
+"""
+
+
+
+
+
+
+
+
+
+
+
+
+2.specific exception handling:
+******************************
+*in this type of exception handling the specific exception name will written in "except block".
+*exception occurs in "try" block is matches in "except" block then it will handle the exception.
+*exception occurs in "try" block is not matches in "except" block then it will not handle the exception, again
+it will throw the exception.
+*if exception only didn't occur then it will ignore "except" block.
+syntax:
+-------
+try:
+    ...
+except exception_name:
+    ...
+"""
+
+#example on handling index error
+"""
+s = "hello"
+print(s[0])
+try:
+    print(s[10])
+except IndexError:
+    print("index out of the range")
+print(s[-1])
+"""
+"""
+h
+index out of the range
+o
+"""
+
+#example on no exception occurs
+"""
+s = "hello"
+print(s[0])
+try:
+    print(s[1])
+except IndexError:
+    print("index out of the range")
+print(s[-1])
+"""
+"""
+h
+e
+o
+"""
+
+
+
+
+
+
+
+############################################################################################################################################################
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+regular expression
+"""
+"""
+
+*combination of  alpha/number/special char --> pattern
+*reg ex it will perform basically patteren matching
+
+*to write reg ex we use "re" module
+
+4 function
+------------
+1.findall()
+2.sub()
+3.split()
+4.replace
+
+"""
+import re
+
+# print(re.findall("day", "today is fridayfri and funday"))
+# ['day', 'day', 'day']
+
+# print(re.findall("python", "currently in IT python is booming and if we know python easy for job"))
+# ['python', 'python']
+
+# print(re.findall("java", "currently in IT python is booming and if we know python easy for job"))
+# []
+
+# print(re.findall("python", "currently in IT python is booming Python  and if we know python easy for job"))
+#['python', 'python']
+#####################################################################################################
+
+# print(re.findall("[Pp]ython", "currently in IT python is booming Python  and if we know python easy for job"))
+# [python , Python, python]
+
+# print(re.findall("[Aa]pple","apple"))
+# ['apple']
+# print(re.findall("[Aa]pple","Apple"))
+# ['Apple']
+
+# print(re.findall("[Aa][Pp][Pp][Ll][Ee]","the price of apple is too much , so we can't buy APPLE"))
+# ['apple', 'APPLE']
+
+# print(re.findall("[Aa]pple","bpple"))
+# []
+
+# print(re.findall("sep[ea]rate", "seperate idly and separate vada"))
+# ['seperate', 'separate']
+
+# print(re.findall("[aeiou]", "in banglore the over day working is bzy life"))
+# ['i', 'a', 'o', 'e', 'e', 'o', 'e', 'a', 'o', 'i', 'i', 'i', 'e']
+
+# print(len(re.findall("[aeiou]", "in banglore the over day working is bzy life")))
+# 13
+
+# print(re.findall("[0123456789]","the price of iphone is Rs.34578 and price of apple is Rs.250"))
+# ['3', '4', '5', '7', '8', '2', '5', '0']
+
+# print(re.findall("<h[13579]>","<h1>,<h2>,<h3>,<h4>,<h5>,<h6>,<h7>,<h8>,<h9>"))
+# ['<h1>', '<h3>', '<h5>', '<h7>', '<h9>']
+
+
+
+
+
+
+
+
+##########################################################################################################################
+
+# print(re.findall("[0-9]","the price of book is Rs.567 in amazon"))
+# ['5', '6', '7']
+
+# print(re.findall("<h[1-5]>","<h1>,<h2>,<h3>,<h4>,<h5>,<h6>,<h7>,<h8>,<h9>"))
+# ['<h1>', '<h2>', '<h3>', '<h4>', '<h5>']
+
+# print(re.findall("[A-Z]","the stMt iS VeRy SImplE SO the CLAss Went SofT"))
+# ['M', 'S', 'V', 'R', 'S', 'I', 'E', 'S', 'O', 'C', 'L', 'A', 'W', 'S', 'T']
+
+# print(len(re.findall("[A-Z]","the stMt iS VeRy SImplE SO the CLAss Went SofT")))
+# 15
+
+# print(re.findall("[a-z]","the stMt iS VeRy SImplE SO the CLAss Went SofT"))
+# ['t', 'h', 'e', 's', 't', 't', 'i', 'e', 'y', 'm', 'p', 'l', 't', 'h', 'e', 's', 's', 'e', 'n', 't', 'o', 'f']
+
+# print(len(re.findall(" ","the stMt iS VeRy SImplE SO the CLAss Went SofT")))
+# 9
+
+# print(re.findall("[A-Z0-9]","the 23 stMt iS VeRy SImplE 2341 SO the CLAss 566 Went SofT"))
+# ['2', '3', 'M', 'S', 'V', 'R', 'S', 'I', 'E', '2', '3', '4', '1', 'S', 'O', 'C', 'L', 'A', '5', '6', '6', 'W', 'S', 'T']
+
+chars = re.findall("[A-Z0-9]","the 23 stMt iS VeRy SImplE 2341 SO the CLAss 566 Went SofT")
+d = {}
+for ch in chars:
+    if ch.isupper():
+        if "capital" not in d:
+            d['capital'] = 1
+        else:
+            d['capital'] += 1
+    else:
+        if "number" not in d:
+            d['number'] = 1
+        else:
+            d['number'] += 1
+
+# print(d)
+
+# chars = len(re.findall("[A-Z]","the 23 stMt iS VeRy SImplE 2341 SO the CLAss 566 Went SofT"))
+# nums = len(re.findall("[0-9]","the 23 stMt iS VeRy SImplE 2341 SO the CLAss 566 Went SofT"))
+# d = {}
+# d['capital'] = chars
+# d['numbers'] = nums
+# print(d)
+# {'capital': 15, 'numbers': 9}
+
+# chars = re.findall("[a-z]","the 23 stMt iS VeRy SImplE 2341 SO the CLAss 566 Went SofT")
+# d = {ch:chars.count(ch) for ch in chars}
+# print(d)
+# {'t': 5, 'h': 2, 'e': 4, 's': 3, 'i': 1, 'y': 1, 'm': 1, 'p': 1, 'l': 1, 'n': 1, 'o': 1, 'f': 1}
+
+
+#########################################################################################################################
+#"+" matches 1 or more occurance of previsous expression
+
+
+# print(re.findall("[0-9]", "the cost living is more rs.5672 in delhi compare to banglore rs.51182"))
+# ['5', '6', '7', '2', '5', '1', '1', '8', '2']
+
+
+# print(re.findall("[0-9]+", "the cost living is more rs.5672 in delhi compare to banglore rs.51182"))
+# ['5672', '51182']
+
+# print(re.findall("[0-9]+", "the cost living is more rs.56.72 in delhi compare to banglore rs.511,82"))
+# ['56', '72', '511', '82']
+
+# print(re.findall("[0-9]+", "the cost living is more rs.gh in delhi compare to banglore rs.df"))
+# []
+
+# print(re.findall("rs.[0-9]+", "the cost living is more rs.5672 in delhi compare to banglore rs.51182"))
+# ['rs.5672', 'rs.51182']
+
+# print(re.findall("[a-z]+", "the cost living is more rs.5672 in delhi compare to banglore rs.51182"))
+# ['the', 'cost', 'living', 'is', 'more', 'rs', 'in', 'delhi', 'compare', 'to', 'banglore', 'rs']
+
+# print(re.findall("[A-Z]+","IN banglore the LIVE REport of MURDer by KIran"))
+# ['IN', 'LIVE', 'RE', 'MURD', 'KI']
+
+# print(re.findall("an+a","anna, sambar annnnna idli ana kill an"))
+# ['anna', 'annnnna', 'ana']
+
+
+# print(re.findall("[A-Za-z]+", "aFTer thE ClaSs all of u gor fOr luncH shArp2.15 tIme"))
+# ['aFTer', 'thE', 'ClaSs', 'all', 'of', 'u', 'gor', 'fOr', 'luncH', 'shArp', 'tIme']
+
+###############################################################################################################################
+#22-07-2023
+#? 0 or 1 occurrance
+
+# print(re.findall("an?a", "ana"))
+# ['ana']
+# print(re.findall("an?a", "aa"))
+# ['aa']
+# print(re.findall("an?a", "anna"))
+# []
+
+# s = "the colour of iphone14 is red and the color of iphone11 is white"
+# print(re.findall("colou?r", s))
+# ['colour', 'color']
+
+# url = "https://www.fb.com"
+# url1 = "httpt://www.fb.com"
+# print(re.findall("https?", url1+url))
+
+# s = "this month is july and jul is a rainy season"
+# print(re.findall("july?", s))
+# ['july', 'jul']
+
+#"*" 0 or more occurance
+
+# print(re.findall("an*a", "aa"))
+# ['aa']
+# print(re.findall("an*a", "ana"))
+# ['ana']
+# print(re.findall("an*a", "anna"))
+# ['anna']
+
+# an+a -> ana  anna  annna  annnna
+# an?a -> aa ana
+# an*a -> aa ana anna annnna annnnna
+
+
+# s = "raj-560010 btm-561891 oar-345676 btr-345777 hebbal-"
+# print(re.findall("-[0-9]+", s))
+# ['-560010', '-561891', '-345676', '-345777']
+
+# s = "raj-560010 btm-561891 oar-345676 btr-345777 hebbal-"
+# print(re.findall("-[0-9]*", s))
+# ['-560010', '-561891', '-345676', '-345777', "-"]
+
+#######################################################################################################################
+#^  negation
+
+# print(re.findall("[^abc]+", "apple in the basic price is cost of living"))
+# ['pple in the ', 'si', ' pri', 'e is ', 'ost of living']
+
+# s = "Now AFTERNOon in saturDAY the livING will cost EXPENSIVE"
+# print(re.findall("[^A-Z]+", s))
+
+# s = "the population in india is 456172cr in china is 420000000000cr sp india is popular"
+# print(re.findall("[^0-9]+", s))
+# ['the population in india is ', 'cr in china is ', 'cr sp india is popular']
+
+# s = "the dollar $56.67 is much more 6*45 for indian rupees of 56.78% so @78-89"
+# print(len(re.findall("[^A-Za-z0-9_ ]", s)))
+# 7
+##########################################################################################################################
+#^ starts with stmt
+# s = "dear all boys and dear all girl today collg not here."
+# print(re.findall("^dear", s))
+
+# s = "all boys and dear all girl today collg not here."
+# print(re.findall("^dear", s))
+# []
+# print(re.findall("^h","hello banglore"))
+# ['h']
+# print(re.findall("^h","mello banglore"))
+# []
+
+#$ ends with
+# url = "https://www.fb.com"
+# print(re.findall(".com$", url))
+# ['.com']
+
+# url = "https://www.fb.com"
+# url1 = "https://www.google.com"
+# url2 = "https://www.yahoo.com"
+# print(re.findall(".com$", url+url1+url2))
+# ['.com']
+
+# url = "https://www.fb.com"
+# print(re.findall("^https com$", url))
+################################################################################################
+# . --> any char except new line
+# s = "hello"
+# print(re.findall(".+", s))
+#
+# s = "hello1234@%$"
+# print(re.findall(".+", s))
+#
+# s = "hel lo1234 @%$"
+# print(re.findall(".+", s))
+#
+# s = "hel lo12 \n 34 @%$"
+# print(re.findall(".+", s))
+
+# s = "f"
+# print(re.findall(".+", s))
+
+
+
+
